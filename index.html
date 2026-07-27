@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Trip Planner | Intelligent Multi-Agent Travel Consultant</title>
+  <meta name="description" content="End-to-end personalized travel planning powered by multi-agent AI coordination. Optimized itineraries, budgets, hotels, transport, weather & safety tips.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">✈️</div>
+        <span>AI Trip Planner</span>
+      </div>
+      <div class="preset-pills">
+        <span style="font-size:0.8rem; color: var(--text-dim); margin-right: 0.25rem;">Try Preset:</span>
+        <button class="preset-pill" onclick="loadPreset('paris')">🗼 Paris Luxury</button>
+        <button class="preset-pill" onclick="loadPreset('tokyo')">🍱 Tokyo Tech & Food</button>
+        <button class="preset-pill" onclick="loadPreset('swiss')">🏔️ Swiss Alps Nature</button>
+        <button class="preset-pill" onclick="loadPreset('bali')">🏝️ Bali Backpacking</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Header -->
+    <div class="hero">
+      <h1>Intelligent AI Multi-Agent Trip Planner</h1>
+      <p>Coordinates 8 specialized AI travel agents to design your personalized, route-optimized, and budget-perfect travel experience.</p>
+      <div class="agent-badges">
+        <span class="agent-badge">📍 Destination Agent</span>
+        <span class="agent-badge">🗓️ Itinerary Agent</span>
+        <span class="agent-badge">💰 Budget Agent</span>
+        <span class="agent-badge">🏨 Hotel Agent</span>
+        <span class="agent-badge">🚆 Transport Agent</span>
+        <span class="agent-badge">🌤️ Weather Agent</span>
+        <span class="agent-badge">🍕 Local Recs Agent</span>
+        <span class="agent-badge">🛡️ Safety Agent</span>
+      </div>
+    </div>
+
+    <!-- Planner Wizard Card -->
+    <div class="card" id="wizardCard">
+      <div class="wizard-header">
+        <div class="wizard-steps">
+          <div class="step-item active" id="stepIndicator1" onclick="goToStep(1)">
+            <div class="step-number">1</div>
+            <div class="step-label">Trip Basics</div>
+          </div>
+          <div class="step-item" id="stepIndicator2" onclick="goToStep(2)">
+            <div class="step-number">2</div>
+            <div class="step-label">Budget & Style</div>
+          </div>
+          <div class="step-item" id="stepIndicator3" onclick="goToStep(3)">
+            <div class="step-number">3</div>
+            <div class="step-label">Interests</div>
+          </div>
+          <div class="step-item" id="stepIndicator4" onclick="goToStep(4)">
+            <div class="step-number">4</div>
+            <div class="step-label">Preferences</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="tripPlannerForm" onsubmit="event.preventDefault(); generateTripPlan();">
+        <!-- Step 1: Basics -->
+        <div class="form-step active" id="formStep1">
+          <h3 class="section-title">📍 Step 1: Where & When Are You Traveling?</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="startLocation">Starting Location / Origin</label>
+              <input type="text" id="startLocation" class="form-control" placeholder="e.g. New York, USA or Mumbai, India" required>
+            </div>
+            <div class="form-group">
+              <label for="destination">Destination</label>
+              <input type="text" id="destination" class="form-control" placeholder="e.g. Tokyo, Japan or Paris, France" required>
+            </div>
+            <div class="form-group">
+              <label for="departureDate">Departure Date</label>
+              <input type="date" id="departureDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="returnDate">Return Date</label>
+              <input type="date" id="returnDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="travelers">Number of Travelers</label>
+              <input type="number" id="travelers" class="form-control" min="1" max="20" value="2" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Budget & Style -->
+        <div class="form-step" id="formStep2">
+          <h3 class="section-title">💰 Step 2: Budget & Travel Style</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="budget">Total Estimated Budget</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <select id="currency" class="form-control" style="width: 100px;">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="¥">JPY (¥)</option>
+                </select>
+                <input type="number" id="budget" class="form-control" placeholder="e.g. 2500" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="travelStyle">Travel Style</label>
+              <select id="travelStyle" class="form-control">
+                <option value="Luxury">✨ Luxury (5-Star Hotels, Fine Dining, Private Transfers)</option>
+                <option value="Mid-range" selected>🌟 Mid-range (Boutique Hotels, Great Balance, Taxi/Trains)</option>
+                <option value="Budget">🎒 Budget (3-Star Stays, Local Eats, Public Transport)</option>
+                <option value="Backpacking">⛺ Backpacking (Hostels/Guesthouses, Street Food, Buses/Walk)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Interests -->
+        <div class="form-step" id="formStep3">
+          <h3 class="section-title">🎯 Step 3: What Interests & Experiences Do You Love?</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Select all that apply to tailor the itinerary activities:</p>
+          <div class="options-grid" id="interestsContainer">
+            <label class="option-card selected"><input type="checkbox" value="Adventure" checked> 🧗 Adventure</label>
+            <label class="option-card selected"><input type="checkbox" value="Nature" checked> 🌿 Nature</label>
+            <label class="option-card selected"><input type="checkbox" value="Historical Places" checked> 🏛️ History</label>
+            <label class="option-card"><input type="checkbox" value="Beaches"> 🏖️ Beaches</label>
+            <label class="option-card"><input type="checkbox" value="Shopping"> 🛍️ Shopping</label>
+            <label class="option-card selected"><input type="checkbox" value="Food" checked> 🍱 Food & Dining</label>
+            <label class="option-card"><input type="checkbox" value="Wildlife"> 🦁 Wildlife</label>
+            <label class="option-card"><input type="checkbox" value="Nightlife"> 🍸 Nightlife</label>
+            <label class="option-card"><input type="checkbox" value="Photography"> 📸 Photography</label>
+            <label class="option-card"><input type="checkbox" value="Spiritual"> 🧘 Spiritual</label>
+            <label class="option-card"><input type="checkbox" value="Family Friendly"> 👨‍👩‍👧 Family Friendly</label>
+          </div>
+        </div>
+
+        <!-- Step 4: Preferences -->
+        <div class="form-step" id="formStep4">
+          <h3 class="section-title">🛠️ Step 4: Hotel, Transport & Dietary Preferences</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="transportPref">Preferred Primary Transportation</label>
+              <select id="transportPref" class="form-control">
+                <option value="Flight & High-Speed Rail">✈️ Flights & High-Speed Rail / Express Trains</option>
+                <option value="Metro & Public Transit">🚇 Metro & City Public Transit</option>
+                <option value="Private Taxi & Uber">🚕 Private Taxis / Rideshare</option>
+                <option value="Rental Car">🚗 Rental Car / Self-Drive</option>
+                <option value="Walking & Local Bus">🚶 Walking & Scenic Buses</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hotelPref">Hotel & Stay Preferences</label>
+              <select id="hotelPref" class="form-control">
+                <option value="Central & Walking Distance to Attractions">📍 Centrally Located near Attractions</option>
+                <option value="Luxury Resort with Spa & Pool">🏊 Luxury Resort with Spa & Views</option>
+                <option value="Cozy Boutique Hotel with Breakfast">☕ Cozy Boutique Hotel with Free Breakfast</option>
+                <option value="Budget Friendly & Transit Accessible">🚉 Budget Stay near Transit Hubs</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="foodPref">Food & Dietary Preferences</label>
+              <select id="foodPref" class="form-control">
+                <option value="Local Authentic & Michelin/Top Rated">🍽️ Local Specialties & Top Restaurants</option>
+                <option value="Vegetarian Friendly">🥗 Vegetarian Options Required</option>
+                <option value="Vegan Options">🌱 Vegan Options Required</option>
+                <option value="Halal Certified">🌙 Halal Certified Food</option>
+                <option value="Street Food & Night Markets">🍢 Street Food & Night Market Highlights</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="specialReq">Special Requirements / Notes</label>
+              <input type="text" id="specialReq" class="form-control" placeholder="e.g. Accessibility needs, quiet rooms, early check-in">
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="wizard-actions">
+          <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)" style="display:none;">← Previous Step</button>
+          <div style="flex:1;"></div>
+          <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">Next Step →</button>
+          <button type="submit" class="btn btn-success" id="submitBtn" style="display:none;">⚡ Generate Optimized Trip Plan</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Agent Execution Overlay Modal -->
+    <div class="agent-modal" id="agentModal">
+      <div class="agent-modal-content">
+        <div class="agent-spinner"></div>
+        <h3 style="font-family: var(--font-heading); color:#fff; font-size:1.4rem;">Coordinating Virtual AI Travel Agents...</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.25rem;">Analyzing destination, calculating distances, budgeting, and compiling itinerary.</p>
+        
+        <div class="agent-log-list" id="agentLogList">
+          <div class="agent-log-item" id="log1"><span>📍 Destination Analysis Agent:</span> Checking climate, peak season & safety...</div>
+          <div class="agent-log-item" id="log2"><span>🗓️ Itinerary Planning Agent:</span> Building route-optimized day-by-day schedule...</div>
+          <div class="agent-log-item" id="log3"><span>💰 Budget Management Agent:</span> Estimating hotel, transport & emergency buffer...</div>
+          <div class="agent-log-item" id="log4"><span>🏨 Hotel Recommendation Agent:</span> Filtering top-rated stays by location & price...</div>
+          <div class="agent-log-item" id="log5"><span>🚆 Transportation Agent:</span> Comparing flight, rail, taxi & metro choices...</div>
+          <div class="agent-log-item" id="log6"><span>🌤️ Weather Agent:</span> Evaluating seasonal weather, rain risk & packing needs...</div>
+          <div class="agent-log-item" id="log7"><span>🍕 Local Recommendation Agent:</span> Scouting top food spots & hidden gems...</div>
+          <div class="agent-log-item" id="log8"><span>🛡️ Travel Tips Agent:</span> Compiling safety advice, currency & emergency data...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Trip Plan View Section -->
+    <div class="output-section" id="outputSection">
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button class="btn btn-secondary" onclick="resetForm()">✏️ Edit Trip Details</button>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-secondary" onclick="window.print()">📄 Export / Print PDF</button>
+          <button class="btn btn-primary" onclick="resetForm()">➕ Plan New Trip</button>
+        </div>
+      </div>
+
+      <!-- Step 10: Trip Summary Banner -->
+      <div class="trip-summary-header" id="tripSummaryHeader">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Step 4: Budget Summary Section -->
+      <div class="card">
+        <h3 class="section-title">📊 Budget Summary & Cost Breakdown</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Estimated allocation tuned to your travel style and preferences.</p>
+        <div class="budget-grid" id="budgetGrid">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="tips-box" id="budgetTipsBox">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Step 5: Hotel Recommendations -->
+      <div class="card">
+        <h3 class="section-title">🏨 Hotel Recommendations (Top Rated Options)</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Selected for ratings, proximity to attractions, and budget alignment.</p>
+        <div class="hotels-grid" id="hotelsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Step 6: Transportation Plan -->
+      <div class="card">
+        <h3 class="section-title">🚆 Transportation Comparison & Strategy</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Evaluated transit modes with estimated costs and efficiency.</p>
+        <div class="transport-table-wrapper">
+          <table class="transport-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Est. Cost</th>
+                <th>Travel Time</th>
+                <th>Advantages</th>
+                <th>Disadvantages</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="transportTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Step 3: Daily Itinerary Timeline -->
+      <div class="card">
+        <h3 class="section-title">📅 Route-Optimized Daily Itinerary</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Minimal travel distance between attractions, balanced with rest time.</p>
+
+        <div class="day-tabs" id="dayTabsContainer">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="day-timeline" id="dayTimelineContainer">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Step 7 & 9: Weather Tips & Dynamic Packing Checklist -->
+      <div class="weather-packing-grid">
+        <!-- Weather Card -->
+        <div class="card">
+          <h3 class="section-title">🌤️ Weather Conditions & Precautions</h3>
+          <div id="weatherContent" style="margin-top:1rem; font-size:0.92rem; color:var(--text-muted);">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Packing Checklist Card -->
+        <div class="card">
+          <h3 class="section-title">🧳 Smart Packing Checklist</h3>
+          <p style="color:var(--text-muted); font-size:0.85rem;">Check off items as you pack for your trip:</p>
+          <ul class="checklist" id="packingChecklist">
+            <!-- Rendered by JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 8: Local Recommendations -->
+      <div class="card" style="margin-top:1.5rem;">
+        <h3 class="section-title">🍕 Local Food, Markets & Hidden Gems</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Curated recommendations by local travel experts.</p>
+        <div class="recs-grid" id="localRecsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Step 9: Safety & Travel Advice -->
+      <div class="card">
+        <h3 class="section-title">🛡️ Travel Safety, Etiquette & Essential Advice</h3>
+        <div id="safetyAdviceContent" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; margin-top:1rem;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
